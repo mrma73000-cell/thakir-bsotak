@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thakir Bsotak — ذاكر بصوتك</title>
+    <meta name="description" content="ذكّر بصوتك: سجّل شرحك، وحوّله لنصوص منظمة وأسئلة امتحان وفلاش كاردز. Turn your voice into notes, exam Q&A and flashcards." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ذ</span>
+          <div class="brand-text">
+            <span class="brand-name">Thakir Bsotak</span>
+            <span class="brand-sub">ذاكر بصوتك</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="credit-badge" class="credit-badge">Free Trial: 5/5 left</span>
+          <button id="btn-history" class="btn btn-ghost" type="button" data-ar="السجل" data-en="History">History</button>
+          <button id="btn-lang" class="btn btn-ghost" type="button" title="Switch language / تغيير اللغة">EN</button>
+          <button id="btn-theme" class="btn btn-icon" type="button" aria-label="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card recorder-card">
+        <div class="card-head">
+          <h1 data-ar="سجّل شرحك دراسي" data-en="Record your study explanation">Record your study explanation</h1>
+          <p class="muted" data-ar="اضغط زر التسجيل واشرح الموضوع بصوتك، وسنحوّله لملاحظات وأسئلة وفلاش كاردز." data-en="Tap record and explain the topic in your own words. We turn it into notes, exam questions and flashcards.">Tap record and explain the topic in your own words.</p>
+        </div>
+
+        <div class="recorder-row">
+          <div class="lang-group" role="group" aria-label="Speech language">
+            <button class="lang-btn active" type="button" data-lang="ar-EG" data-ar="عربي (مصر)" data-en="Arabic (Egypt)">Arabic (Egypt)</button>
+            <button class="lang-btn" type="button" data-lang="en-US" data-ar="إنجليزي" data-en="English">English</button>
+            <button class="lang-btn" type="button" data-lang="mixed" data-ar="عربي + إنجليزي" data-en="Mixed AR+EN">Mixed AR+EN</button>
+          </div>
+
+          <div class="recorder-buttons">
+            <button id="btn-record" class="btn btn-primary" type="button">
+              <span class="mic-dot" aria-hidden="true"></span>
+              <span id="record-label" data-ar="ابدأ التسجيل" data-en="Start Recording">Start Recording</span>
+            </button>
+            <button id="btn-stop" class="btn" type="button" disabled data-ar="إيقاف" data-en="Pause/Stop">Pause/Stop</button>
+            <button id="btn-clear" class="btn btn-danger-ghost" type="button" data-ar="مسح" data-en="Clear">Clear</button>
+          </div>
+        </div>
+
+        <div id="recording-status" class="status muted" data-ar="جاهز للتسجيل" data-en="Ready to record">Ready to record</div>
+        <div id="interim" class="interim" hidden></div>
+
+        <label class="field-label" for="transcript" data-ar="النص المسجّل (قابل للتعديل)" data-en="Transcript (editable)">Transcript (editable)</label>
+        <textarea id="transcript" rows="8" placeholder="Speak or type here... / اكتب أو انطق هنا"></textarea>
+        <p class="muted small" data-ar="يتم حفظ النص تلقائيًا على جهازك." data-en="Your transcript is auto-saved on this device.">Your transcript is auto-saved on this device.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 data-ar="أنواع التوليد" data-en="Generation modes">Generation modes</h2>
+          <p class="muted" data-ar="كل عملية توليد تستهلك رصيدًا واحدًا." data-en="Each generation uses 1 credit.">Each generation uses 1 credit.</p>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-btn" type="button" data-mode="notes">
+            <strong data-ar="ملاحظات منظمة" data-en="Structured Notes">Structured Notes</strong>
+            <span data-ar="تنظيف الحشو، نقاط واضحة، مصطلحات بارزة" data-en="Cleans filler words, clean bullets, bold key terms">Cleans filler words, clean bullets, bold key terms</span>
+          </button>
+          <button class="mode-btn" type="button" data-mode="qa">
+            <strong data-ar="أسئلة امتحان" data-en="Exam Q&A">Exam Q&A</strong>
+            <span data-ar="٥-٨ أسئلة متوقعة مع إجابات نموذجية" data-en="5-8 likely exam questions with model answers">5-8 likely exam questions with model answers</span>
+          </button>
+          <button class="mode-btn" type="button" data-mode="flashcards">
+            <strong data-ar="فلاش كاردز" data-en="Flashcards">Flashcards</strong>
+            <span data-ar="بطاقات تفاعلية + تنزيل CSV لـ Anki" data-en="Interactive flip cards + Anki CSV download">Interactive flip cards + Anki CSV download</span>
+          </button>
+          <button class="mode-btn pro-flag" type="button" data-mode="feynman">
+            <span class="pro-tag">Pro</span>
+            <strong data-ar="كاشف الفجوات (فاينمان)" data-en="Feynman Gap Detector">Feynman Gap Detector</strong>
+            <span data-ar="يحدد الخطوات الناقصة والمفاهيم الغامضة" data-en="Flags missing steps, vague definitions, misconceptions">Flags missing steps, vague definitions, misconceptions</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="result-card" class="card result-card" hidden>
+        <div class="card-head row-between">
+          <h2 id="result-title">Result</h2>
+          <div class="result-actions">
+            <button id="btn-download-csv" class="btn" type="button" hidden data-ar="تنزيل Anki CSV" data-en="Download Anki CSV">Download Anki CSV</button>
+            <button id="btn-save-session" class="btn btn-ghost" type="button" data-ar="حفظ في السجل" data-en="Save to history">Save to history</button>
+            <button id="btn-close-result" class="btn btn-icon" type="button" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div id="result-body" class="result-body"></div>
+      </section>
+    </main>
+
+    <div id="modal-upgrade" class="modal-backdrop" hidden>
+      <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+        <div class="card-head">
+          <h2 id="upgrade-title" data-ar="ترقية إلى Thakir Bsotak Pro" data-en="Upgrade to Thakir Bsotak Pro">Upgrade to Thakir Bsotak Pro</h2>
+          <p id="upgrade-reason" class="upgrade-reason"></p>
+          <p class="price-line">
+            <strong>79 EGP / 30 days</strong>
+            <span class="muted" data-ar="جنيه مصري / ٣٠ يوم" data-en="79 EGP per 30 days">79 EGP per 30 days</span>
+          </p>
+        </div>
+
+        <div class="pay-methods">
+          <div class="pay-card">
+            <h3>InstaPay</h3>
+            <p class="pay-value" id="instapay-handle">ragabmmm1@instapay</p>
+            <button class="btn btn-small" type="button" data-copy="ragabmmm1@instapay" data-ar="نسخ" data-en="Copy">Copy</button>
+          </div>
+          <div class="pay-card">
+            <h3>Vodafone Cash</h3>
+            <p class="pay-value" dir="ltr">01153500206</p>
+            <p class="muted small" data-ar="باسم: رجب محمد عثمان" data-en="Name: Ragab Mohamed Othman">Name: Ragab Mohamed Othman</p>
+            <button class="btn btn-small" type="button" data-copy="01153500206" data-ar="نسخ" data-en="Copy">Copy</button>
+          </div>
+        </div>
+
+        <form id="payment-form" class="pay-form">
+          <h3 data-ar="تأكيد الدفع" data-en="Payment confirmation">Payment confirmation</h3>
+          <label>
+            <span data-ar="بريدك الإلكتروني" data-en="Your email">Your email</span>
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            <span data-ar="طريقة الدفع" data-en="Payment method">Payment method</span>
+            <select name="method" required>
+              <option value="InstaPay">InstaPay</option>
+              <option value="Vodafone Cash">Vodafone Cash</option>
+            </select>
+          </label>
+          <label>
+            <span data-ar="رقم الهاتف / حساب InstaPay" data-en="Sender phone / InstaPay handle">Sender phone / InstaPay handle</span>
+            <input type="text" name="sender" required placeholder="01xxxxxxxxx / name@instapay" />
+          </label>
+          <label>
+            <span data-ar="ملاحظات" data-en="Notes">Notes</span>
+            <input type="text" name="notes" placeholder="Optional / اختياري" />
+          </label>
+          <button class="btn btn-primary" type="submit" data-ar="إرسال طلب التفعيل" data-en="Send activation request">Send activation request</button>
+          <p id="payment-status" class="muted small"></p>
+        </form>
+
+        <button class="btn btn-ghost modal-close" type="button" data-ar="إغلاق" data-en="Close">Close</button>
+      </div>
+    </div>
+
+    <div id="modal-history" class="modal-backdrop" hidden>
+      <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <div class="card-head row-between">
+          <h2 id="history-title" data-ar="سجل المذاكرة" data-en="Study history">Study history</h2>
+          <input id="history-search" type="search" placeholder="Search / بحث" />
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <button class="btn btn-ghost modal-close" type="button" data-ar="إغلاق" data-en="Close">Close</button>
+      </div>
+    </div>
+
+    <div id="modal-session" class="modal-backdrop" hidden>
+      <div class="modal card modal-wide" role="dialog" aria-modal="true" aria-labelledby="session-title">
+        <div class="card-head row-between">
+          <h2 id="session-title">Session</h2>
+          <button id="btn-download-session-csv" class="btn" type="button" hidden data-ar="تنزيل Anki CSV" data-en="Download Anki CSV">Download Anki CSV</button>
+        </div>
+        <div id="session-body" class="result-body"></div>
+        <button class="btn btn-ghost modal-close" type="button" data-ar="إغلاق" data-en="Close">Close</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
